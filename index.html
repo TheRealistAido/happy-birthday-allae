@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allae's (Ancient) Birthday!</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe0e0; /* A soft, warm background */
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden; /* Keep the confetti contained */
+            position: relative;
+        }
+
+        .slide {
+            background-color: #fff9f9; /* Slightly warmer white for the slide */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 80%;
+            z-index: 10; /* Make sure text is above confetti */
+        }
+
+        h1 {
+            color: #d17596; /* A gentle, slightly deep pink */
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #6a4c5a; /* A matching, softer gray-brown */
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .ai-disclaimer {
+            font-size: 0.9em;
+            font-style: italic;
+            color: #999;
+            margin-top: 30px;
+        }
+
+        /* --- CONFETTI ANIMATION --- */
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ff9; /* Default color, overwritten below */
+            top: -10px;
+            border-radius: 20%;
+            opacity: 0;
+            animation: fall 3s linear infinite, fade 3s linear infinite;
+        }
+
+        /* Different colored pieces for the "party popper" effect */
+        .confetti-piece:nth-child(2n) { background-color: #ff85a1; }
+        .confetti-piece:nth-child(3n) { background-color: #ffe066; }
+        .confetti-piece:nth-child(4n) { background-color: #79d7e4; }
+        .confetti-piece:nth-child(5n) { background-color: #a3e6a3; }
+        .confetti-piece:nth-child(6n) { background-color: #ffb84d; }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(500deg);
+            }
+        }
+
+        @keyframes fade {
+            0%, 20% { opacity: 0; }
+            30%, 80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="slide">
+        <h1>Happy Birthday, Allae! 🎉</h1>
+        <p>I hear the fire department is on high alert for when you light all those candles! Seriously though, I’m pretty sure archeologists have a new site to investigate. How do you even remember what year you were born? You’re classic, Allae, practically an antique!</p>
+        <p>Okay, all jokes aside (mostly), I genuinely want to wish you the most wonderful birthday. I hope you and your family have a fantastic day celebrating you. You really do deserve all the happiness!</p>
+        <div class="ai-disclaimer">Yes, I know, I know—using an AI for a gift is a bit insincere. But it’s the thought that counts... or something, right?</div>
+    </div>
+
+    <script>
+        for (let i = 0; i < 60; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti-piece');
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.animationDelay = Math.random() * 3 + 's';
+            confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+            document.body.appendChild(confetti);
+        }
+    </script>
+
+</body>
+</html>
